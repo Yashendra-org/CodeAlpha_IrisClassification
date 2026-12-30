@@ -1,0 +1,6 @@
+{
+  "name": "PetalID",
+  "description": "Formal full-stack Iris species classification workbench with user authentication, cross-validated ML pipelines, and a Django REST Framework backend blueprint.",
+  "requestFramePermissions": [],
+  "majorCapabilities": ["MAJOR_CAPABILITY_SERVER_SIDE_GEMINI_API"]
+}
