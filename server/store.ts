@@ -54,7 +54,9 @@ interface StoreShape {
   customDatasets: CustomDatasetRecord[];
 }
 
-const DATA_DIR = path.resolve(process.cwd(), '.data');
+const DATA_DIR = process.env.VERCEL
+  ? path.join('/tmp', '.petalid-data')
+  : path.resolve(process.cwd(), '.data');
 const STORE_PATH = path.join(DATA_DIR, 'petalid_store.json');
 
 function ensureStoreFile(): StoreShape {

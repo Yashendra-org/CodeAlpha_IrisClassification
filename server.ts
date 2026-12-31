@@ -54,6 +54,7 @@ dotenv.config();
 
 const PORT = Number(process.env.PORT) || 3000;
 const IS_PROD = process.env.NODE_ENV === 'production';
+const IS_VERCEL = Boolean(process.env.VERCEL);
 const EMAIL_RE = /^[^\s@]+@[^\s@]+\.[^\s@]+$/;
 const MAX_CSV_BYTES = 2 * 1024 * 1024; // 2 MB strict upload limit
 const MAX_CUSTOM_DATASETS_PER_USER = 10;
@@ -160,7 +161,7 @@ function getIdempotencyKey(req: Request, scope: string): string | null {
   return `${scope}:${trimmed}`;
 }
 
-async function createApp() {
+export async function createApp() {
   const app = express();
   app.disable('x-powered-by');
   app.set('trust proxy', 1);
@@ -807,13 +808,13 @@ async function createApp() {
   });
 
   /* ---------- Frontend Assets / Vite Middleware ---------- */
-  if (!IS_PROD) {
+  if (!IS_VERCEL && !IS_PROD) {
     const vite = await createViteServer({
       server: { middlewareMode: true },
       appType: 'spa',
     });
     app.use(vite.middlewares);
-  } else {
+  } else if (!IS_VERCEL) {
     const distDir = path.resolve(process.cwd(), 'dist');
     app.use(express.static(distDir, { dotfiles: 'deny' }));
     app.get('*', (_req: Request, res: Response) => {
@@ -834,12 +835,18 @@ async function createApp() {
     });
   });
 
-  app.listen(PORT, '0.0.0.0', () => {
-    logStructured('server_started', { port: PORT, env: IS_PROD ? 'production' : 'development' });
-  });
+  if (!IS_VERCEL) {
+    app.listen(PORT, '0.0.0.0', () => {
+      logStructured('server_started', { port: PORT, env: IS_PROD ? 'production' : 'development' });
+    });
+  }
+
+  return app;
 }
 
-createApp().catch((err) => {
-  console.error('Failed to start PetalID server:', err);
-  process.exit(1);
-});
+if (!IS_VERCEL) {
+  createApp().catch((err) => {
+    console.error('Failed to start PetalID server:', err);
+    process.exit(1);
+  });
+}
