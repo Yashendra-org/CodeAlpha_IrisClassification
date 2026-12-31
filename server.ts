@@ -3,7 +3,6 @@ import fs from 'node:fs';
 import path from 'node:path';
 import dotenv from 'dotenv';
 import express, { type NextFunction, type Request, type Response } from 'express';
-import { createServer as createViteServer } from 'vite';
 import {
   extractBearerToken,
   hashPassword,
@@ -809,6 +808,7 @@ export async function createApp() {
 
   /* ---------- Frontend Assets / Vite Middleware ---------- */
   if (!IS_VERCEL && !IS_PROD) {
+    const { createServer: createViteServer } = await import('vite');
     const vite = await createViteServer({
       server: { middlewareMode: true },
       appType: 'spa',
