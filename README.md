@@ -8,6 +8,12 @@ Full-stack web application and machine learning workbench classifying *Iris seto
 - **Live Full-Stack Web Application**: React 19 + TypeScript + Tailwind CSS v4 frontend paired with an Express + TypeScript REST API featuring scrypt-hashed user authentication, signed Bearer tokens, live pure-TypeScript ML inference, interactive feature scatter plot, CSV export, and persistent per-user prediction history.
 - **Django REST Framework Backend (django_backend/)**: Complete Django 5 + DRF + SimpleJWT + scikit-learn backend mirroring the exact REST API contract for local Python execution or deployment.
 
+## Preview & Walkthrough
+
+![PetalID Frontend Preview](reports/figures/frontend-preview.png)
+
+- **Complete Website Walkthrough Video:** [website-walkthrough.webm](reports/figures/website-walkthrough.webm)
+
 ## Benchmark Results (scikit-learn reference, SEED = 42)
 
 | Model | CV accuracy (mean ± std) |
