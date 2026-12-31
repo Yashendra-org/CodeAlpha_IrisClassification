@@ -1,0 +1,23 @@
+project:
+  name: PetalID-IrisClassification
+  seed: 42
+
+split:
+  test_size: 0.2
+  stratify: true
+  cv_folds: 5
+
+models:
+  default: svm_rbf
+  candidates:
+    - svm_rbf
+    - logistic_regression
+    - knn_5
+    - random_forest
+
+paths:
+  raw_data: data/raw
+  interim_data: data/interim
+  processed_data: data/processed
+  models_dir: models
+  figures_dir: reports/figures
