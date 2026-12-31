@@ -1,0 +1,14 @@
+{
+  "development": {
+    "port": 3000,
+    "logLevel": "debug"
+  },
+  "testing": {
+    "port": 3001,
+    "logLevel": "warn"
+  },
+  "production": {
+    "port": 3000,
+    "logLevel": "info"
+  }
+}
